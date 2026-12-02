@@ -1292,9 +1292,9 @@ function initExplorer(root,d){
 /* ================= LABS: access, flag validation, walkthroughs ================= */
 (function(){
   var FLAGS = {
-    reflected: 'Securinets{r3fl3kt3d_0nnnn_a7f92c}',
-    stored:    'Securinets{st0r3d_xss_n0t3s_4c72e1}',
-    dom:       'Securinets{d0m_xss_h4sh_tr4v3ls_91bd6f}'
+    reflected: '936b192c4adc8bfe19d382ec09d50c0d2f214f7abadf1d55fe865e50b2e478e2',
+    stored:    '765fa21541c7538af7dba93f33fd3ffbeb942995ebb5cca8e451503cf575cb9f',
+    dom:       'c3164ae97cfe8c91c34358a5303f5a7daf28a9a5fd0c659c2e659c9bc3672a6b'
   };
   var COLORS = ['#2563eb','#3b82f6','#60a5fa','#93c5fd','#22c55e','#ffffff'];
 
@@ -1316,7 +1316,8 @@ function initExplorer(root,d){
     setTimeout(function(){ if(layer.parentNode) layer.parentNode.removeChild(layer); }, 3400);
   }
 
-  Object.keys(FLAGS).forEach(function(key){
+  async function sha256(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+Object.keys(FLAGS).forEach(function(key){
     var card = document.querySelector('.lab-card[data-lab="' + key + '"]');
     if(!card) return;
 
@@ -1333,12 +1334,12 @@ function initExplorer(root,d){
       msg.className = 'flag-msg show ' + kind;
     }
 
-    function handleSubmit(){
+    async function handleSubmit(){
       if(solved) return;
       var v = (input.value || '').trim();
       if(!v){ say('Enter a flag first.', 'bad'); input.focus(); return; }
 
-      if(v === FLAGS[key]){
+      if((await sha256(v)) === FLAGS[key]){
         solved = true;
         card.classList.add('solved');
         say('Correct flag — challenge complete.', 'good');
