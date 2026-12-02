@@ -287,11 +287,83 @@ body.laser #laser{display:block}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-10px);z-index:310;background:rgba(8,9,12,.9);border:1px solid var(--red);color:#fff;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
+/* ===== bottom-left presentation mark ===== */
+.corner-mark{position:fixed;left:26px;bottom:22px;z-index:50;pointer-events:none;display:flex;align-items:center;gap:12px}
+.corner-mark img{display:block;height:150px;width:auto;object-fit:contain;opacity:.9;filter:drop-shadow(0 0 18px rgba(37,99,235,.45));animation:floaty 7s ease-in-out infinite}
+.corner-mark .cm-txt{display:flex;flex-direction:column;line-height:1.05;font-family:var(--f-mono);opacity:.55}
+.corner-mark .cm-txt b{font-size:11.5px;font-weight:800;color:#fff;letter-spacing:.12em}
+.corner-mark .cm-txt i{font-style:normal;font-size:11.5px;font-weight:800;color:var(--red-l);letter-spacing:.12em;margin-top:3px}
+
+/* ===== LAB CARD ===== */
+.lab-card{position:relative;margin-top:24px;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--border);border-radius:16px;padding:24px 26px;overflow:hidden;transition:border-color .35s ease,box-shadow .35s ease}
+.lab-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.85;transition:background .35s}
+.lab-card.solved{border-color:rgba(34,197,94,.5);box-shadow:0 0 0 1px rgba(34,197,94,.18) inset,0 22px 60px -26px rgba(34,197,94,.7)}
+.lab-card.solved::before{background:linear-gradient(90deg,transparent,var(--green),transparent)}
+.lab-card.shake{animation:shake .42s ease}
+
+.lab-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.lab-head .lab-icon{width:54px;height:54px;border-radius:14px;margin:0;flex-shrink:0;animation:none;box-shadow:0 0 26px rgba(37,99,235,.2)}
+.lab-head .lab-icon svg{width:25px;height:25px}
+.lab-head h3{font-size:16.5px;margin-bottom:5px;line-height:1.3}
+.lab-head p{font-size:13px;color:var(--muted);line-height:1.55;max-width:680px}
+
+.lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.lab-btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:.01em;padding:11px 18px;text-decoration:none;transition:all .2s}
+.lab-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lab-btn:hover{transform:translateY(-2px)}
+.lab-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.lab-btn.primary{background:linear-gradient(135deg,var(--red-d),var(--red));border-color:var(--red);color:#fff;box-shadow:0 12px 28px -14px var(--red-glow)}
+.lab-btn.primary:hover{background:linear-gradient(135deg,#2563eb,#3b82f6);box-shadow:0 16px 34px -14px rgba(37,99,235,.8)}
+.lab-btn.ghost:hover{border-color:var(--red);color:var(--red-l);background:rgba(37,99,235,.08)}
+.lab-btn.ghost.on{border-color:var(--red);color:var(--red-l);background:rgba(37,99,235,.12)}
+.lab-btn.submit{background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.4);color:var(--red-l)}
+.lab-btn.submit:hover{background:rgba(37,99,235,.22);border-color:var(--red);color:#fff}
+.lab-card.solved .lab-btn.submit{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.45);color:#4ade80}
+
+.flag-row{display:flex;gap:10px;flex-wrap:wrap}
+.flag-input{flex:1;min-width:240px;background:#000;border:1px solid var(--border);border-radius:10px;padding:11px 15px;color:var(--text);font-family:var(--f-mono);font-size:13px;outline:none;transition:all .2s}
+.flag-input::placeholder{color:var(--dim)}
+.flag-input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.lab-card.solved .flag-input{border-color:rgba(34,197,94,.5);color:#4ade80;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+
+.flag-msg{display:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;margin-top:10px}
+.flag-msg.show{display:block;animation:rise .35s ease both}
+.flag-msg.bad{color:#f87171}
+.flag-msg.good{color:#4ade80}
+
+.solved-banner{display:none;align-items:center;gap:14px;margin-top:14px;padding:14px 18px;border-radius:12px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35)}
+.solved-banner.show{display:flex;animation:pop .55s cubic-bezier(.2,.7,.2,1) both}
+.solved-check{width:34px;height:34px;border-radius:50%;background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.55);display:flex;align-items:center;justify-content:center;color:#4ade80;flex-shrink:0}
+.solved-banner.show .solved-check{animation:pop .6s .1s cubic-bezier(.2,.7,.2,1) both}
+.solved-check svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.solved-banner b{color:#4ade80;font-size:14px}
+.solved-banner span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+
+.walk{display:none;margin-top:18px;border-top:1px dashed var(--border);padding-top:16px}
+.walk.open{display:block;animation:rise .45s ease both}
+.walk h4{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-l);margin:18px 0 8px}
+.walk h4:first-child{margin-top:0}
+.walk p{font-size:13.5px;color:var(--muted);line-height:1.62;margin-bottom:8px}
+.walk ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:4px}
+.walk ul li{font-size:13.5px;color:var(--muted);line-height:1.55;display:flex;gap:9px}
+.walk ul li::before{content:'›';color:var(--red-l);font-weight:800;flex-shrink:0;line-height:1.4}
+.walk code{font-family:var(--f-mono);font-size:12px;background:#000;border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:var(--red-l);word-break:break-all}
+.walk pre{font-family:var(--f-mono);font-size:12px;background:#000;border:1px solid var(--border);border-radius:10px;padding:12px 15px;color:#86efac;overflow-x:auto;line-height:1.65;margin:8px 0 10px;white-space:pre-wrap;word-break:break-word}
+.walk b{color:#fff}
+
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;top:-14px;display:block;border-radius:2px;animation-name:fall;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes fall{to{transform:translateY(620px) rotate(680deg);opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}38%{transform:translateX(7px)}58%{transform:translateX(-4px)}78%{transform:translateX(4px)}}
+
 @media(max-width:900px){
   .slide{padding:70px 22px 84px}.topbar{padding:14px 20px}.hint .more{display:none}.nav-ctrl{bottom:16px;right:16px}.counter{display:none}
   .node{width:78px}.node .box{width:50px;height:50px}.node .box svg{width:22px;height:22px}.node .lbl{font-size:10.5px}
   .stage{padding:34px 12px 24px}.link{min-width:20px}.grid-5{grid-template-columns:1fr 1fr}
+  .corner-mark{left:14px;bottom:16px}.corner-mark img{height:96px}.corner-mark .cm-txt{display:none}
+  .lab-card{padding:20px 18px}.lab-head{flex-direction:column;gap:12px}
 }
+@media(max-width:560px){.corner-mark{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -305,10 +377,15 @@ body.laser #laser{display:block}
 </div>
 
 <div class="nav-ctrl">
-  <span class="counter" id="counter">01 / 31</span>
+  <span class="counter" id="counter">01 / 28</span>
   <button class="nbtn" id="ovBtn" aria-label="Slide overview" title="Overview (G)"><svg viewBox="0 0 24 24" style="stroke:currentColor;fill:none;stroke-width:2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
   <button class="nbtn" id="prevBtn" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
   <button class="nbtn" id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<!-- bottom-left presentation mark -->
+<div class="corner-mark" aria-hidden="true">
+  <img src="tekup.png" alt="Securinets Tekup" onerror="this.style.display='none'">
 </div>
 
 <canvas id="bg"></canvas>
@@ -519,17 +596,68 @@ body.laser #laser{display:block}
   </div>
 </section>
 
-<!-- 12 — LAB (EMPTY) -->
+<!-- 12 — LAB: REFLECTED -->
 <section class="slide">
   <div class="slide-inner">
     <span class="slide-tag">REFLECTED · 03</span>
     <div class="eyebrow">Hands-on lab</div>
     <h2>Practice: <span class="accent">Reflected XSS.</span></h2>
-    <div class="lab-hero">
-      <div class="lab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l2 2-2 2M13 13h3"/></svg></div>
-      <h3 style="font-size:19px">Lab coming soon</h3>
-      <p class="lead" style="margin:10px auto 0">This slide is a placeholder — the hands-on exercise for reflected XSS will be added here.</p>
-      <div class="lab-soon"><i></i>CONTENT PENDING</div>
+
+    <div class="lab-card" data-lab="reflected">
+      <div class="lab-head">
+        <div class="lab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l2 2-2 2M13 13h3"/></svg></div>
+        <div>
+          <h3>Paper &amp; Quill — “Search the shelves”</h3>
+          <p>Find the reflected parameter on the bookstore search page, prove JavaScript execution, then use it to reach the challenge flag endpoint.</p>
+        </div>
+      </div>
+
+      <div class="lab-actions">
+        <a class="lab-btn primary" href="https://xsslabs-production.up.railway.app/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5"/></svg>
+          Access Lab
+        </a>
+        <button class="lab-btn ghost walk-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+          <span class="wtxt">Show walkthrough</span>
+        </button>
+      </div>
+
+      <div class="flag-row">
+        <input class="flag-input" type="text" placeholder="Securinets{...}" autocomplete="off" spellcheck="false" aria-label="Submit flag">
+        <button class="lab-btn submit submit-btn" type="button">Submit flag</button>
+      </div>
+      <div class="flag-msg"></div>
+
+      <div class="solved-banner">
+        <span class="solved-check"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><b>Flag accepted — challenge complete.</b><span>Reflected XSS: found the sink, proved execution, pulled the flag.</span></div>
+      </div>
+
+      <div class="walk">
+        <h4>1 · What to test</h4>
+        <ul>
+          <li>Open the bookstore, go to <b>Search the shelves</b>, and submit <code>javascript</code> — your term comes straight back in “Results for: …”.</li>
+          <li>Submit <code>&lt;b&gt;TEST&lt;/b&gt;</code>. If TEST renders <b>bold</b>, your input is being parsed as HTML, not text.</li>
+          <li>Submit <code>&lt;script&gt;alert(document.domain)&lt;/script&gt;</code> — an alert proves JavaScript is executing in the site's origin.</li>
+        </ul>
+
+        <h4>2 · Why it worked</h4>
+        <p>The <code>q</code> parameter is concatenated straight into the HTML response with no output encoding:</p>
+        <pre>res.send(`&lt;h1&gt;Results for: ${query}&lt;/h1&gt;`);</pre>
+        <p>The browser has no way to tell the injected <code>&lt;script&gt;</code> from the page's own markup, so it executes it with the site's full privileges — for whoever clicks the crafted link. Nothing is stored: the payload lives only in that one request.</p>
+
+        <h4>3 · Solving payload</h4>
+        <pre>&lt;script&gt;
+fetch('/challenge/flag', {
+  method: 'POST',
+  headers: { 'X-Lab-Token': window.__LAB_TOKEN }
+})
+.then(r =&gt; r.text())
+.then(flag =&gt; alert(flag));
+&lt;/script&gt;</pre>
+        <p>The endpoint rejects a plain GET, so the payload uses <b>POST</b>. <code>window.__LAB_TOKEN</code> is the per-session token the page exposes to JavaScript, and the session cookie is attached automatically because this is a same-origin request. The response body is read as text and popped in an alert.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -606,17 +734,67 @@ body.laser #laser{display:block}
   </div>
 </section>
 
-<!-- 18 — LAB (EMPTY) -->
+<!-- 18 — LAB: STORED -->
 <section class="slide">
   <div class="slide-inner">
     <span class="slide-tag">STORED · 04</span>
     <div class="eyebrow">Hands-on lab</div>
     <h2>Practice: <span class="accent">Stored XSS.</span></h2>
-    <div class="lab-hero">
-      <div class="lab-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg></div>
-      <h3 style="font-size:19px">Lab coming soon</h3>
-      <p class="lead" style="margin:10px auto 0">This slide is a placeholder — the hands-on exercise for stored XSS will be added here.</p>
-      <div class="lab-soon"><i></i>CONTENT PENDING</div>
+
+    <div class="lab-card" data-lab="stored">
+      <div class="lab-head">
+        <div class="lab-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg></div>
+        <div>
+          <h3>Paper &amp; Quill — the Reading Room</h3>
+          <p>Post a note that the app saves and re-renders to every visitor, then use the persisted payload to reach the stored-XSS flag endpoint.</p>
+        </div>
+      </div>
+
+      <div class="lab-actions">
+        <a class="lab-btn primary" href="https://xsslabs-production.up.railway.app/community" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5"/></svg>
+          Access Lab
+        </a>
+        <button class="lab-btn ghost walk-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+          <span class="wtxt">Show walkthrough</span>
+        </button>
+      </div>
+
+      <div class="flag-row">
+        <input class="flag-input" type="text" placeholder="Securinets{...}" autocomplete="off" spellcheck="false" aria-label="Submit flag">
+        <button class="lab-btn submit submit-btn" type="button">Submit flag</button>
+      </div>
+      <div class="flag-msg"></div>
+
+      <div class="solved-banner">
+        <span class="solved-check"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><b>Flag accepted — challenge complete.</b><span>Stored XSS: persisted a payload, re-fired on every render, pulled the flag.</span></div>
+      </div>
+
+      <div class="walk">
+        <h4>1 · What to test</h4>
+        <ul>
+          <li>Go to <code>/community</code> and post a normal note: <code>I really enjoyed this book!</code>. Refresh — the note is still there, so the server is storing and re-rendering it.</li>
+          <li>Post <code>&lt;b&gt;TEST&lt;/b&gt;</code>. If TEST renders <b>bold</b>, stored content is being interpreted as HTML.</li>
+          <li>Post <code>&lt;script&gt;alert(document.domain)&lt;/script&gt;</code> — the alert fires on submit <b>and again on every refresh</b>, because the payload is now part of the page.</li>
+        </ul>
+
+        <h4>2 · Why it worked</h4>
+        <p>The note is written to the database exactly as submitted and later injected raw into the page for every visitor. There is no output encoding at render time — which is the real bug, not the missing input filter.</p>
+        <p>Unlike reflected XSS there's no link to send: anyone who opens the Reading Room executes the payload automatically, with their own session.</p>
+
+        <h4>3 · Solving payload</h4>
+        <pre>&lt;script&gt;
+fetch('/challenge/stored/flag', {
+  method: 'POST',
+  headers: { 'X-Lab-Token': window.__LAB_TOKEN }
+})
+.then(r =&gt; r.text())
+.then(flag =&gt; alert(flag));
+&lt;/script&gt;</pre>
+        <p>Submit it as a reader note. When the note is rendered, the script issues a same-origin <b>POST</b> carrying the per-session <code>window.__LAB_TOKEN</code>, reads the plain-text response, and alerts the flag. The session cookie is sent automatically with the request.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -682,17 +860,61 @@ body.laser #laser{display:block}
   </div>
 </section>
 
-<!-- 23 — LAB (EMPTY) -->
+<!-- 23 — LAB: DOM -->
 <section class="slide">
   <div class="slide-inner">
     <span class="slide-tag">DOM · 04</span>
     <div class="eyebrow">Hands-on lab</div>
     <h2>Practice: <span class="accent">DOM-based XSS.</span></h2>
-    <div class="lab-hero">
-      <div class="lab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l2 2-2 2M13 13h3"/></svg></div>
-      <h3 style="font-size:19px">Lab coming soon</h3>
-      <p class="lead" style="margin:10px auto 0">This slide is a placeholder — the hands-on exercise for DOM XSS will be added here.</p>
-      <div class="lab-soon"><i></i>CONTENT PENDING</div>
+
+    <div class="lab-card" data-lab="dom">
+      <div class="lab-head">
+        <div class="lab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l2 2-2 2M13 13h3"/></svg></div>
+        <div>
+          <h3>Paper &amp; Quill — the Book Club</h3>
+          <p>Trace the URL fragment from <code>location.hash</code> into an <code>innerHTML</code> sink, prove execution without the server ever seeing the payload, and pull the flag.</p>
+        </div>
+      </div>
+
+      <div class="lab-actions">
+        <a class="lab-btn primary" href="https://xsslabs-production.up.railway.app/book-club" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5"/></svg>
+          Access Lab
+        </a>
+        <button class="lab-btn ghost walk-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+          <span class="wtxt">Show walkthrough</span>
+        </button>
+      </div>
+
+      <div class="flag-row">
+        <input class="flag-input" type="text" placeholder="Securinets{...}" autocomplete="off" spellcheck="false" aria-label="Submit flag">
+        <button class="lab-btn submit submit-btn" type="button">Submit flag</button>
+      </div>
+      <div class="flag-msg"></div>
+
+      <div class="solved-banner">
+        <span class="solved-check"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><b>Flag accepted — challenge complete.</b><span>DOM XSS: source → sink, no server involved, flag captured.</span></div>
+      </div>
+
+      <div class="walk">
+        <h4>1 · What to test</h4>
+        <ul>
+          <li>Open <code>/book-club</code>, type an ordinary quote, and click <b>Preview my quote</b>. Watch the URL — a <code>#</code> fragment appears.</li>
+          <li>Put <code>&lt;img src=x onerror="alert(document.domain)"&gt;</code> in the quote / fragment. An alert means the fragment is being parsed as HTML.</li>
+          <li>Check the server: the payload after <code>#</code> is never transmitted, so nothing shows up in the request logs.</li>
+        </ul>
+
+        <h4>2 · Why it worked</h4>
+        <p>Client-side JavaScript reads the URL fragment (<b>source</b>) and assigns it directly into an element's <code>innerHTML</code> (<b>sink</b>), with no sanitization in between:</p>
+        <pre>element.innerHTML = location.hash.slice(1);</pre>
+        <p>The browser parses the injected <code>&lt;img&gt;</code>, fails to load <code>x</code>, and immediately fires the <code>onerror</code> handler. Because the fragment is never sent to the server, server-side filters, WAFs and logs are completely blind to it.</p>
+
+        <h4>3 · Solving payload</h4>
+        <pre>&lt;img src=x onerror="fetch('/challenge/dom/flag',{method:'POST',headers:{'X-Lab-Token':window.__LAB_TOKEN}}).then(r=&gt;r.text()).then(alert)"&gt;</pre>
+        <p>Submit it as your quote (or place it in the fragment). When the browser renders the preview, <code>onerror</code> fires a same-origin <b>POST</b> with the session's <code>window.__LAB_TOKEN</code>, reads the response text, and passes it straight into <code>alert</code>.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -924,6 +1146,8 @@ function initExplorer(root,d){
 
   document.addEventListener('keydown', function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if(tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(idx+1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx-1); }
     else if (e.key === 'f' || e.key === 'F') { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(err){} }
@@ -1063,7 +1287,94 @@ function initExplorer(root,d){
   onChange();
   var origRender = render;
   render = function(){ origRender(); onChange(); };
-  prevBtn.removeEventListener('click', function(){});
+})();
+
+/* ================= LABS: access, flag validation, walkthroughs ================= */
+(function(){
+  var FLAGS = {
+    reflected: 'Securinets{r3fl3kt3d_0nnnn_a7f92c}',
+    stored:    'Securinets{st0r3d_xss_n0t3s_4c72e1}',
+    dom:       'Securinets{d0m_xss_h4sh_tr4v3ls_91bd6f}'
+  };
+  var COLORS = ['#2563eb','#3b82f6','#60a5fa','#93c5fd','#22c55e','#ffffff'];
+
+  function burst(card){
+    var layer = document.createElement('div');
+    layer.className = 'confetti';
+    for(var i=0;i<46;i++){
+      var s = document.createElement('i');
+      s.style.left = (Math.random()*100) + '%';
+      s.style.width = (4 + Math.random()*6) + 'px';
+      s.style.height = (8 + Math.random()*10) + 'px';
+      s.style.background = COLORS[(Math.random()*COLORS.length)|0];
+      s.style.animationDelay = (Math.random()*0.35) + 's';
+      s.style.animationDuration = (1.5 + Math.random()*1.1) + 's';
+      s.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+      layer.appendChild(s);
+    }
+    card.appendChild(layer);
+    setTimeout(function(){ if(layer.parentNode) layer.parentNode.removeChild(layer); }, 3400);
+  }
+
+  Object.keys(FLAGS).forEach(function(key){
+    var card = document.querySelector('.lab-card[data-lab="' + key + '"]');
+    if(!card) return;
+
+    var input   = card.querySelector('.flag-input');
+    var submit  = card.querySelector('.submit-btn');
+    var msg     = card.querySelector('.flag-msg');
+    var banner  = card.querySelector('.solved-banner');
+    var walk    = card.querySelector('.walk');
+    var walkBtn = card.querySelector('.walk-btn');
+    var solved  = false;
+
+    function say(text, kind){
+      msg.textContent = text;
+      msg.className = 'flag-msg show ' + kind;
+    }
+
+    function handleSubmit(){
+      if(solved) return;
+      var v = (input.value || '').trim();
+      if(!v){ say('Enter a flag first.', 'bad'); input.focus(); return; }
+
+      if(v === FLAGS[key]){
+        solved = true;
+        card.classList.add('solved');
+        say('Correct flag — challenge complete.', 'good');
+        banner.classList.add('show');
+        input.disabled = true;
+        submit.disabled = true;
+        submit.textContent = 'Solved';
+        burst(card);
+      } else {
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+        say('Not quite — that flag is incorrect. Try again.', 'bad');
+        input.focus();
+        if(input.select) input.select();
+      }
+    }
+
+    submit.addEventListener('click', handleSubmit);
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); handleSubmit(); }
+    });
+    input.addEventListener('input', function(){
+      if(!solved && msg.classList.contains('bad')) msg.className = 'flag-msg';
+    });
+
+    if(walkBtn && walk){
+      walkBtn.addEventListener('click', function(){
+        var open = walk.classList.toggle('open');
+        walkBtn.classList.toggle('on', open);
+        var t = walkBtn.querySelector('.wtxt');
+        if(t) t.textContent = open ? 'Hide walkthrough' : 'Show walkthrough';
+        walkBtn.blur();
+      });
+    }
+  });
 })();
 </script>
 </body>
